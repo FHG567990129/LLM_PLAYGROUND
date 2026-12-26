@@ -1,141 +1,325 @@
-# LLM Playground
+# LLM PLAYGROUND – LLM Studio
 
-A small command-line tool for developers who want to try and compare chat LLMs from different providers through one interface.
+### A Multi-Provider LLM Playground Evolving into a Full-Stack AI Platform
 
-Pick a provider, type a prompt, and read the response. All providers sit behind a single function, `get_response(provider, prompt)`.
+LLM Playground is a Python-based application that allows developers to interact with multiple Large Language Model (LLM) providers through a unified interface.
 
-## Supported providers
+The project currently provides a command-line interface for experimenting with OpenAI, Google Gemini, Anthropic Claude, and Groq APIs.
 
-| Choice | Provider | API used | Get a key |
-|---|---|---|---|
-| 1 | OpenAI | Responses API | https://platform.openai.com/api-keys |
-| 2 | Google Gemini | Interactions API | https://aistudio.google.com/apikey |
-| 3 | Anthropic | Messages API (responses capped at 1000 tokens) | https://console.anthropic.com |
-| 4 | Groq | Chat Completions API | https://console.groq.com/keys |
+Its next phase, **LLM Studio**, extends this foundation into a full-stack AI platform featuring an interactive chatbot, model comparison, conversation management, and advanced LLM capabilities.
 
-You only need a key for the providers you want to use. Usage limits and charges depend on each provider.
+The goal is to create a unified environment where developers can experiment with different LLMs, compare their outputs, and understand how to integrate multiple AI providers into real-world applications.
 
-## Project structure
+---
 
-```
+## Project Vision
+
+**LLM Playground** is the foundation, while **LLM Studio** represents its evolution into a more comprehensive AI development platform.
+
+The long-term vision is to provide a single application through which users can:
+
+- Interact with multiple LLM providers.
+- Experiment with different models.
+- Compare AI-generated responses.
+- Customize prompts and model parameters.
+- Manage conversations and chat history.
+- Monitor token usage and API performance.
+
+---
+
+## Supported LLM Providers
+
+The current implementation integrates four major LLM providers:
+
+| Provider | API |
+|---|---|
+| OpenAI | Responses API |
+| Google Gemini | Interactions API |
+| Anthropic Claude | Messages API |
+| Groq | Chat Completions API |
+
+Each provider is accessed through a unified provider abstraction function, making it easier to work with different LLM APIs using a common interface.
+
+---
+
+## Current Features
+
+- Multi-provider LLM API integration.
+- Unified provider abstraction layer.
+- Interactive command-line interface.
+- Environment-based API key management.
+- Provider-specific model configuration.
+- Basic prompt and response handling.
+- Exception handling for API errors.
+
+## Technology Stack
+
+### Current Implementation
+
+| Technology | Purpose |
+|---|---|
+| Python 3.12 | Core programming language |
+| OpenAI SDK | OpenAI API integration |
+| Google GenAI SDK | Gemini API integration |
+| Anthropic SDK | Claude API integration |
+| Groq SDK | Groq API integration |
+| Python-dotenv | Environment variable management |
+
+### Planned LLM Studio Architecture
+
+| Technology | Purpose |
+|---|---|
+| Streamlit | Interactive frontend |
+| FastAPI | Backend API development |
+| SQLite | Database |
+| SQLAlchemy | Database ORM |
+| Pydantic | Data validation |
+| Pytest | Automated testing |
+| Docker | Containerization |
+| Git & GitHub | Version control |
+
+---
+
+## Project Structure
+
+### Current Repository Structure
+
+```text
 LLM_PLAYGROUND/
-├── main.py                        # CLI menu, input handling, error display
-└── provider_abstraction_layer.py  # get_response() and provider-specific calls
+│
+├── main.py
+│
+├── provider_abstraction_layer.py
+│
+└── README.md
 ```
 
-## Setup
+### Extended LLM Studio Structure (Planned)
 
-You need Python 3 and Git.
+```text
+LLM_PLAYGROUND/
+│
+├── backend/
+│   ├── app/
+│   │   ├── main.py
+│   │   ├── api/
+│   │   ├── providers/
+│   │   ├── services/
+│   │   ├── schemas/
+│   │   └── database/
+│   │
+│   └── requirements.txt
+│
+├── frontend/
+│   ├── app.py
+│   ├── components/
+│   └── pages/
+│
+├── tests/
+│
+├── .env.example
+├── .gitignore
+├── Dockerfile
+├── docker-compose.yml
+└── README.md
+```
 
-### 1. Clone the repository
+---
+
+## Getting Started
+
+### Prerequisites
+
+- Python 3.12
+- Git
+- VS Code (recommended)
+- API keys for the providers you want to use
+
+### 1. Clone the Repository
 
 ```bash
 git clone https://github.com/FHG567990129/LLM_PLAYGROUND.git
+
 cd LLM_PLAYGROUND
 ```
 
-### 2. Create a virtual environment
+### 2. Create a Virtual Environment
 
-Windows (PowerShell):
+```bash
+python -m venv .venv
+```
+
+Activate it on Windows:
 
 ```powershell
-python -m venv .venv
 .venv\Scripts\Activate.ps1
 ```
 
-macOS / Linux:
-
-```bash
-python3 -m venv .venv
-source .venv/bin/activate
-```
-
-### 3. Install dependencies
+### 3. Install Dependencies
 
 ```bash
 pip install openai google-genai anthropic groq python-dotenv
 ```
 
-All five packages are needed, even if you use only one provider.
+### 4. Configure API Keys
 
-### 4. Add your API keys
-
-Create a file named `.env` in the project folder:
+Create a `.env` file in the project root directory.
 
 ```env
-OPENAI_API_KEY=your_openai_key
-OPENAI_MODEL=model_name
+OPENAI_API_KEY=your_openai_api_key
+OPENAI_MODEL=your_openai_model
 
-GEMINI_API_KEY=your_gemini_key
-GEMINI_MODEL=model_name
+GEMINI_API_KEY=your_gemini_api_key
+GEMINI_MODEL=your_gemini_model
 
-ANTHROPIC_API_KEY=your_anthropic_key
-ANTHROPIC_MODEL=model_name
+ANTHROPIC_API_KEY=your_anthropic_api_key
+ANTHROPIC_MODEL=your_anthropic_model
 
-GROQ_API_KEY=your_groq_key
-GROQ_MODEL=model_name
+GROQ_API_KEY=your_groq_api_key
+GROQ_MODEL=your_groq_model
 ```
 
-Replace each `model_name` with a model ID from that provider's documentation.
+Replace the placeholders with your actual API keys and supported model IDs.
 
-**Never commit `.env`.** Add it to your `.gitignore`.
+You only need to configure credentials for the providers you intend to use.
 
-## Usage
+**Important:** Never upload your `.env` file or API keys to GitHub.
+
+### 5. Run the Application
 
 ```bash
 python main.py
 ```
 
-```
+The application will display a provider selection menu:
+
+```text
 =============================================
-       MULTI-LLM PLAYGROUND
+          MULTI-LLM PLAYGROUND
 =============================================
 
 Choose an LLM provider:
+
 1. OpenAI
 2. Gemini
 3. Anthropic
 4. Groq
 
-Enter your choice (1-4): 2
-
-Enter your prompt: Explain machine learning in simple language.
+Enter your choice (1-4):
 ```
 
-To compare models, run the same prompt once per provider.
+Select a provider, enter your prompt, and receive the generated response.
 
-### Use it in your own code
+---
 
-```python
-from provider_abstraction_layer import get_response
+## Understanding the Architecture
 
-prompt = "Explain recursion in two sentences."
+### Provider Abstraction Layer
 
-for provider in ("gemini", "groq"):
-    print(f"--- {provider} ---")
-    print(get_response(provider, prompt))
-```
+The `provider_abstraction_layer.py` file contains the `get_response()` function.
 
-## Adding a provider
+Its responsibility is to:
 
-1. Add an `elif` branch in `get_response()` that reads the key and model, calls the API and returns the text.
-2. Add the provider to the menu and the `providers` dictionary in `main.py`.
+1. Identify the selected LLM provider.
+2. Load the corresponding API credentials and model.
+3. Initialize the provider's client.
+4. Send the user prompt to the selected API.
+5. Return the generated response.
 
-## Troubleshooting
+This approach hides provider-specific API implementation details behind a common function.
 
-| Problem | Likely cause and fix |
+### Main Application
+
+The `main.py` file provides the command-line interface.
+
+It handles:
+
+- Provider selection.
+- User prompt input.
+- Calling the provider abstraction layer.
+- Displaying generated responses.
+- Handling errors.
+
+This separation makes the application easier to maintain and extend.
+
+---
+
+## LLM Studio – Upcoming Enhancements
+
+The next development phase will transform LLM Playground into LLM Studio.
+
+The planned capabilities include:
+
+| Feature | Description |
 |---|---|
-| `API key or model is missing` | Check the variable names in `.env` |
-| Error 429 | Rate limit reached or no credits left on that account |
-| `ModuleNotFoundError` | Activate `.venv` and install the dependencies |
-| `'Client' object has no attribute 'interactions'` | Run `pip install -U google-genai` |
+| Web-based chatbot | Interactive Streamlit interface |
+| FastAPI backend | REST API for LLM operations |
+| Model selection | Choose providers and models dynamically |
+| Streaming responses | Display generated responses in real time |
+| Model comparison | Compare outputs from multiple LLMs |
+| Conversation history | Store and retrieve previous conversations |
+| Prompt engineering | Customize system prompts and templates |
+| Model parameters | Configure temperature and output limits |
+| Token tracking | Monitor input and output token usage |
+| Structured outputs | Generate structured JSON responses |
+| Database integration | Persist conversations and application data |
+| Docker support | Containerize the application |
+| Cloud deployment | Make the platform publicly accessible |
 
-## Possible improvements
+These are planned extensions and will be implemented progressively.
 
-- Send one prompt to all providers and show results side by side
-- Record response time and token usage
-- Support multi-turn chat and streaming
-- Save results to CSV for evaluation
+---
+
+## Five-Day Development Roadmap
+
+The LLM Studio extension will be developed through the following milestones:
+
+| Day | Development Focus |
+|---|---|
+| Day 1 | Multi-provider API integration |
+| Day 2 | FastAPI backend development |
+| Day 3 | Streamlit frontend development |
+| Day 4 | Advanced LLM features and database integration |
+| Day 5 | Testing, Docker and deployment |
+
+---
+
+## Learning Objectives
+
+This project provides practical experience with:
+
+- Integrating multiple LLM APIs.
+- Designing provider-independent architectures.
+- Working with Python SDKs.
+- Building REST APIs using FastAPI.
+- Developing AI interfaces using Streamlit.
+- Managing application configuration and API credentials.
+- Implementing conversation management.
+- Working with databases and SQLAlchemy.
+- Testing applications using Pytest.
+- Containerizing applications using Docker.
+
+---
+
+## Future Vision
+
+LLM Studio aims to become a unified workspace for experimenting with multiple LLM providers.
+
+By bringing different AI models together in one application, the project explores practical approaches to building scalable, maintainable, and provider-independent AI applications.
+
+---
+
+## Author
+
+**Sujoy Ghosh**
+
+GitHub: [FHG567990129](https://github.com/FHG567990129)
+
+**Repository:** [LLM_PLAYGROUND](https://github.com/FHG567990129/LLM_PLAYGROUND)
+
+---
+
+*Built with Python and a vision of making multi-provider AI development simpler and more accessible.*
 
 
 <img width="1838" height="896" alt="Screenshot 2026-12-24 211524" src="https://github.com/user-attachments/assets/da23fa5f-6415-49ee-884b-fb3153217cd3" />
